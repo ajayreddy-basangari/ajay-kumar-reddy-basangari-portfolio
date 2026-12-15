@@ -80,6 +80,114 @@
     .api-detail {
       min-height: 3.5rem;
     }
+    .journey-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .journey-track::before {
+      position: absolute;
+      top: 1.55rem;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #14b8a6 52%, #f59e0b);
+      content: "";
+    }
+    .journey-step {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.25rem 1rem 1.25rem;
+      text-align: center;
+      text-decoration: none;
+    }
+    .journey-node {
+      z-index: 1;
+      display: grid;
+      width: 3.25rem;
+      height: 3.25rem;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 1rem;
+      background: #f8fafc;
+      box-shadow: 0 0 0 0.4rem #f8fafc;
+      font-size: 1.1rem;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .journey-node svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+    .dark .journey-node {
+      background: #0f172a;
+      box-shadow: 0 0 0 0.4rem #0f172a;
+    }
+    .journey-step:hover .journey-node,
+    .journey-step:focus-visible .journey-node {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 0.4rem #f8fafc, 0 8px 24px currentColor;
+    }
+    .dark .journey-step:hover .journey-node,
+    .dark .journey-step:focus-visible .journey-node {
+      box-shadow: 0 0 0 0.4rem #0f172a, 0 8px 24px currentColor;
+    }
+    .journey-period {
+      margin-top: 1.15rem;
+      color: #64748b;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .dark .journey-period {
+      color: #94a3b8;
+    }
+    .journey-title {
+      margin-top: 0.45rem;
+      color: #0f172a;
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .dark .journey-title {
+      color: #f8fafc;
+    }
+    .journey-role {
+      margin-top: 0.35rem;
+      max-width: 18rem;
+      color: #64748b;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .dark .journey-role {
+      color: #94a3b8;
+    }
+    .journey-builder {
+      color: #4f46e5;
+    }
+    .journey-integrator {
+      color: #0f9f92;
+    }
+    .journey-lead {
+      color: #d97706;
+    }
+    .journey-current .journey-node {
+      background: #fff7ed;
+      box-shadow: 0 0 0 0.4rem #f8fafc, 0 0 0 0.55rem rgba(245, 158, 11, 0.14);
+    }
+    .dark .journey-current .journey-node {
+      background: #422006;
+      box-shadow: 0 0 0 0.4rem #0f172a, 0 0 0 0.55rem rgba(245, 158, 11, 0.2);
+    }
     .reveal-ready [data-reveal] {
       opacity: 0;
       transform: translateY(18px);
@@ -144,6 +252,38 @@
       }
     }
     @media (max-width: 767px) {
+      .journey-track {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .journey-track::before {
+        top: 1.8rem;
+        bottom: 1.8rem;
+        left: 1.55rem;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(180deg, #6366f1, #14b8a6 52%, #f59e0b);
+      }
+      .journey-step {
+        min-height: 7rem;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 0.5rem 0.25rem 1rem;
+        text-align: left;
+      }
+      .journey-node {
+        flex: 0 0 3.25rem;
+      }
+      .journey-period {
+        margin-top: 0.1rem;
+      }
+      .journey-title {
+        margin-top: 0.2rem;
+      }
+      .journey-role {
+        margin-top: 0.15rem;
+      }
       .api-pipeline {
         grid-template-columns: 1fr;
         gap: 0.75rem;
@@ -661,12 +801,40 @@
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">Career Progression</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Work Experience</h2>
+        <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-400">From building reliable systems to leading enterprise integration—each chapter shaped how I connect technology and people.</p>
       </div>
+
+      <nav class="journey-track mb-12 rounded-3xl border border-slate-200/80 bg-white/70 px-4 py-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50 sm:px-6 sm:py-8" aria-label="Professional journey. Select a milestone to view its experience.">
+        <a class="journey-step journey-builder focus-ring rounded-2xl" href="#career-rmsi" aria-label="The Builder, March 2017 to February 2022, Engineer GIS at RMSI supporting Apple India">
+          <span class="journey-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" /></svg></span>
+          <span>
+            <span class="journey-period">2017 <span aria-hidden="true">→</span> 2022</span>
+            <span class="journey-title block">The Builder</span>
+            <span class="journey-role block">Engineer (GIS) · RMSI / Apple support</span>
+          </span>
+        </a>
+        <a class="journey-step journey-integrator focus-ring rounded-2xl" href="#career-primus" aria-label="The Integrator, March 2022 to April 2026, MuleSoft Developer at Primus Global Technologies">
+          <span class="journey-node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg></span>
+          <span>
+            <span class="journey-period">2022 <span aria-hidden="true">→</span> 2026</span>
+            <span class="journey-title block">The Integrator</span>
+            <span class="journey-role block">MuleSoft Developer · Primus Global Technologies</span>
+          </span>
+        </a>
+        <a class="journey-step journey-lead journey-current focus-ring rounded-2xl" href="#career-capgemini" aria-label="The Technical Lead, May 2026 to present, Senior Consultant at Capgemini">
+          <span class="journey-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11M12 5v15M9 12h.01M15 12h.01" /></svg></span>
+          <span>
+            <span class="journey-period">2026 <span aria-hidden="true">→</span> Now</span>
+            <span class="journey-title block">The Technical Lead</span>
+            <span class="journey-role block">Senior Consultant · Capgemini</span>
+          </span>
+        </a>
+      </nav>
 
       <div class="relative border-l-2 border-brand-200 dark:border-slate-800 ml-3 sm:ml-6 space-y-10">
         
         <!-- Experience 1: Capgemini -->
-        <div class="exp-item relative pl-7 sm:pl-10">
+        <div id="career-capgemini" class="exp-item relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
           <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
@@ -686,7 +854,7 @@
         </div>
 
         <!-- Experience 2: Primus Global Technologies (Deloitte Client) -->
-        <div class="exp-item relative pl-7 sm:pl-10">
+        <div id="career-primus" class="exp-item relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-950"></span>
           <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
@@ -707,7 +875,7 @@
         </div>
 
         <!-- Experience 3: RMSI Pvt. Ltd. -->
-        <div class="exp-item relative pl-7 sm:pl-10">
+        <div id="career-rmsi" class="exp-item relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
           <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
