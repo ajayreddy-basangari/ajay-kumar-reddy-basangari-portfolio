@@ -394,7 +394,7 @@
 
     <!-- API-Led Connectivity Visualization -->
     <section id="architecture" class="py-16 sm:py-20" aria-labelledby="architecture-title">
-      <div class="mx-auto max-w-3xl text-center mb-10" data-reveal>
+      <div class="mx-auto max-w-3xl text-center mb-10">
         <span class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-sky-700 dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-300">
           <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
           Architecture, made visible
@@ -407,7 +407,7 @@
         </p>
       </div>
 
-      <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-900/[0.06] dark:border-white/10 dark:bg-slate-900/80 dark:shadow-black/20" data-reveal>
+      <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-900/[0.06] dark:border-white/10 dark:bg-slate-900/80 dark:shadow-black/20">
         <div class="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-sky-50 via-white to-violet-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:border-white/10 dark:from-sky-400/[0.06] dark:via-transparent dark:to-violet-400/[0.06]">
           <div>
             <p class="text-sm font-bold text-slate-900 dark:text-white">A reusable integration fabric</p>
@@ -1005,7 +1005,7 @@
     </div>
   </footer>
 
-  <button id="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1" class="back-to-top focus-ring fixed bottom-5 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 no-print">
+  <button id="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1" class="back-to-top focus-ring fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 no-print">
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
 
@@ -1100,7 +1100,7 @@
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
-      document.querySelectorAll('main > section, .cert-card, .exp-item, .project-card, #contact').forEach(element => {
+      document.querySelectorAll('main > section:not(#architecture), .cert-card, .exp-item, .project-card, #contact').forEach(element => {
         element.setAttribute('data-reveal', '');
         revealObserver.observe(element);
       });
