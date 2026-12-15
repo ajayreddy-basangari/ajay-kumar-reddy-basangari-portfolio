@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>B Ajay Kumar Reddy | Senior Consultant & Enterprise Integration Architect</title>
   <meta name="description" content="Portfolio of B Ajay Kumar Reddy - Senior Consultant, MuleSoft Integration Architect & AI Integration Specialist with 9+ years of experience" />
-  <meta name="theme-color" content="#070b18" />
+  <meta name="theme-color" content="#f8fafc" />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +39,66 @@
       background-image:
         radial-gradient(ellipse at 82% 10%, rgba(99, 102, 241, 0.22), transparent 34rem),
         radial-gradient(ellipse at 4% 92%, rgba(14, 165, 233, 0.1), transparent 28rem);
+    }
+    .page-progress {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 90ms linear;
+    }
+    .api-pipeline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .api-layer {
+      position: relative;
+      min-width: 0;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+    .api-layer[aria-pressed="true"] {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(30, 64, 175, 0.14);
+    }
+    .api-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 1.5rem;
+    }
+    .dark .api-connector {
+      color: #a5b4fc;
+    }
+    .api-endpoint {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(248, 250, 252, 0.8);
+    }
+    .dark .api-endpoint {
+      border-color: rgba(148, 163, 184, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .api-detail {
+      min-height: 3.5rem;
+    }
+    .reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+    }
+    .reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .back-to-top {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(0.5rem);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
     .hero-card {
       background: linear-gradient(145deg, rgba(20, 27, 48, 0.96), rgba(11, 16, 31, 0.96));
@@ -77,6 +137,28 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+      }
+      .reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @media (max-width: 767px) {
+      .api-pipeline {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .api-connector {
+        height: 1.5rem;
+        min-height: 1.5rem;
+      }
+      .api-pipeline > .api-connector {
+        width: 1.5rem;
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+      .api-layer[aria-pressed="true"] {
+        transform: none;
       }
     }
 
@@ -130,6 +212,9 @@
       <i class="fa-solid fa-circle-check text-emerald-400"></i>
       <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
     </div>
+    <div aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" role="progressbar" class="fixed inset-x-0 top-0 z-[60] h-1 bg-slate-200/70 dark:bg-slate-800/70 no-print">
+      <div id="page-progress" class="page-progress h-full w-full bg-gradient-to-r from-sky-400 via-brand-500 to-violet-500"></div>
+    </div>
   </div>
 
   <!-- Navigation Header -->
@@ -147,6 +232,7 @@
       <!-- Desktop Navigation Links -->
       <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#about" class="focus-ring hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Overview</a>
+        <a href="#architecture" class="focus-ring hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Architecture</a>
         <a href="#certifications" class="focus-ring hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Credentials</a>
         <a href="#skills" class="focus-ring hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
         <a href="#experience" class="focus-ring hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
@@ -175,6 +261,7 @@
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2">
       <a href="#about" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Overview</a>
+      <a href="#architecture" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Architecture</a>
       <a href="#certifications" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Certifications</a>
       <a href="#skills" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a>
       <a href="#experience" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Experience</a>
@@ -304,6 +391,111 @@
 
   <!-- Main Content Container -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-slate-200/80 dark:divide-slate-800/80">
+
+    <!-- API-Led Connectivity Visualization -->
+    <section id="architecture" class="py-16 sm:py-20" aria-labelledby="architecture-title">
+      <div class="mx-auto max-w-3xl text-center mb-10" data-reveal>
+        <span class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-sky-700 dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+          Architecture, made visible
+        </span>
+        <h2 id="architecture-title" class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+          One connected enterprise.<br class="hidden sm:block" /> Three powerful API layers.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+          API-led connectivity turns complex point-to-point links into reusable building blocks—so teams can change faster without losing control.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-900/[0.06] dark:border-white/10 dark:bg-slate-900/80 dark:shadow-black/20" data-reveal>
+        <div class="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-sky-50 via-white to-violet-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:border-white/10 dark:from-sky-400/[0.06] dark:via-transparent dark:to-violet-400/[0.06]">
+          <div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">A reusable integration fabric</p>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">A reference pattern for connecting channels to enterprise systems</p>
+          </div>
+          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Governed · Reusable · Secure
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-8 lg:p-10">
+          <div class="mb-5 flex items-center gap-2 text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <span class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></span>
+            Experience begins at the edge
+            <span class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></span>
+          </div>
+          <div class="api-endpoint mb-6 flex flex-wrap items-center justify-center gap-2 rounded-2xl p-3 sm:gap-3 sm:p-4">
+            <span class="mr-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">Channels</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-solid fa-globe mr-1.5 text-sky-500" aria-hidden="true"></i>Web app</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-solid fa-mobile-screen mr-1.5 text-violet-500" aria-hidden="true"></i>Mobile</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-solid fa-handshake mr-1.5 text-amber-500" aria-hidden="true"></i>Partners</span>
+          </div>
+
+          <div class="api-connector mb-3" aria-hidden="true">↓</div>
+          <div class="api-pipeline" role="group" aria-label="API-led connectivity flow from experience APIs through process and system APIs">
+            <button type="button" class="api-layer rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-4 text-left dark:border-sky-400/20 dark:from-sky-400/10 dark:to-slate-900 sm:p-5" data-api-layer="experience" aria-pressed="true" aria-controls="api-layer-detail">
+              <span class="flex items-center justify-between gap-2">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500 text-white shadow-lg shadow-sky-500/20"><i class="fa-solid fa-display" aria-hidden="true"></i></span>
+                <span class="rounded-full bg-sky-100 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-400/10 dark:text-sky-300">01 · Consume</span>
+              </span>
+              <span class="mt-4 block text-lg font-bold text-slate-900 dark:text-white">Experience APIs</span>
+              <span class="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">Shape data for each channel and experience.</span>
+              <span class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-sky-800 dark:bg-white/5 dark:text-sky-200">Web</span>
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-sky-800 dark:bg-white/5 dark:text-sky-200">Mobile</span>
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-sky-800 dark:bg-white/5 dark:text-sky-200">Partner</span>
+              </span>
+            </button>
+
+            <div class="api-connector" aria-hidden="true">→</div>
+
+            <button type="button" class="api-layer rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-4 text-left dark:border-violet-400/20 dark:from-violet-400/10 dark:to-slate-900 sm:p-5" data-api-layer="process" aria-pressed="false" aria-controls="api-layer-detail">
+              <span class="flex items-center justify-between gap-2">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500 text-white shadow-lg shadow-violet-500/20"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+                <span class="rounded-full bg-violet-100 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">02 · Orchestrate</span>
+              </span>
+              <span class="mt-4 block text-lg font-bold text-slate-900 dark:text-white">Process APIs</span>
+              <span class="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">Coordinate business processes across systems.</span>
+              <span class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-violet-800 dark:bg-white/5 dark:text-violet-200">Business logic</span>
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-violet-800 dark:bg-white/5 dark:text-violet-200">DataWeave</span>
+              </span>
+            </button>
+
+            <div class="api-connector" aria-hidden="true">→</div>
+
+            <button type="button" class="api-layer rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-4 text-left dark:border-emerald-400/20 dark:from-emerald-400/10 dark:to-slate-900 sm:p-5" data-api-layer="system" aria-pressed="false" aria-controls="api-layer-detail">
+              <span class="flex items-center justify-between gap-2">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/20"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+                <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">03 · Connect</span>
+              </span>
+              <span class="mt-4 block text-lg font-bold text-slate-900 dark:text-white">System APIs</span>
+              <span class="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">Unlock systems through stable, secure interfaces.</span>
+              <span class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-emerald-800 dark:bg-white/5 dark:text-emerald-200">Connectors</span>
+                <span class="rounded-md bg-white/80 px-2 py-1 text-[10px] font-medium text-emerald-800 dark:bg-white/5 dark:text-emerald-200">Policies</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="api-connector my-3" aria-hidden="true">↓</div>
+          <div class="api-endpoint flex flex-wrap items-center justify-center gap-2 rounded-2xl p-3 sm:gap-3 sm:p-4">
+            <span class="mr-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">Systems of record</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-brands fa-salesforce mr-1.5 text-sky-500" aria-hidden="true"></i>Salesforce</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-solid fa-cubes mr-1.5 text-amber-500" aria-hidden="true"></i>SAP</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-solid fa-people-group mr-1.5 text-violet-500" aria-hidden="true"></i>Workday</span>
+            <span class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200"><i class="fa-solid fa-ellipsis text-slate-400" aria-hidden="true"></i><span class="sr-only">Other</span></span>
+          </div>
+
+          <div id="api-layer-detail" class="api-detail mt-5 flex items-start gap-3 rounded-xl bg-slate-50 px-4 py-3 dark:bg-white/[0.04]" role="status" aria-live="polite">
+            <i class="fa-solid fa-circle-info mt-0.5 text-sky-500" aria-hidden="true"></i>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300"><strong id="api-layer-title" class="text-slate-900 dark:text-white">Experience APIs:</strong> <span id="api-layer-copy">Channel-specific façades keep front ends independent from underlying systems and business processes.</span> Select a layer to explore its role.</p>
+          </div>
+          <p class="mt-4 text-center text-[10px] font-mono uppercase tracking-wider text-slate-400">Reusable APIs · Consistent security · Independent change</p>
+        </div>
+      </div>
+    </section>
 
     <!-- Certifications Section -->
     <section id="certifications" class="py-14 sm:py-16">
@@ -813,6 +1005,10 @@
     </div>
   </footer>
 
+  <button id="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1" class="back-to-top focus-ring fixed bottom-5 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 no-print">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
   <!-- Interactive Scripts -->
   <script>
     // Dark Mode Initialization & Toggle
@@ -821,6 +1017,7 @@
     const htmlEl = document.documentElement;
 
     function applyTheme(isDark) {
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#070b18' : '#f8fafc';
       if (isDark) {
         htmlEl.classList.add('dark');
         themeIcon.classList.remove('fa-moon');
@@ -834,7 +1031,7 @@
 
     // Check local storage or system preference
     const savedTheme = localStorage.getItem('portfolio-theme');
-    applyTheme(savedTheme ? savedTheme === 'dark' : true);
+    applyTheme(savedTheme ? savedTheme === 'dark' : false);
 
     themeToggleBtn.addEventListener('click', () => {
       const isDark = !htmlEl.classList.contains('dark');
@@ -859,6 +1056,81 @@
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setMobileMenuOpen(false));
     });
+
+    // Explain the selected API-led layer without navigating away.
+    const apiLayerDetails = {
+      experience: {
+        title: 'Experience APIs',
+        icon: 'fa-solid fa-circle-info mt-0.5 text-sky-500',
+        description: 'Channel-specific façades keep front ends independent from underlying systems and business processes.',
+      },
+      process: {
+        title: 'Process APIs',
+        icon: 'fa-solid fa-circle-info mt-0.5 text-violet-500',
+        description: 'Reusable orchestration combines data and business rules across systems into meaningful processes.',
+      },
+      system: {
+        title: 'System APIs',
+        icon: 'fa-solid fa-circle-info mt-0.5 text-emerald-500',
+        description: 'Consistent interfaces encapsulate system access, so consumers do not depend on backend details.',
+      },
+    };
+    const apiLayerDetail = document.getElementById('api-layer-detail');
+    document.querySelectorAll('[data-api-layer]').forEach(button => {
+      button.addEventListener('click', () => {
+        const detail = apiLayerDetails[button.dataset.apiLayer];
+        document.querySelectorAll('[data-api-layer]').forEach(layer => {
+          layer.setAttribute('aria-pressed', String(layer === button));
+        });
+        apiLayerDetail.querySelector('i').className = detail.icon;
+        document.getElementById('api-layer-title').textContent = `${detail.title}:`;
+        document.getElementById('api-layer-copy').textContent = detail.description;
+      });
+    });
+
+    // Reveal sections as they enter the viewport; keep content visible without motion support.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+      document.documentElement.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      document.querySelectorAll('main > section, .cert-card, .exp-item, .project-card, #contact').forEach(element => {
+        element.setAttribute('data-reveal', '');
+        revealObserver.observe(element);
+      });
+    }
+
+    // Keep scroll feedback in sync without doing layout work on every scroll event.
+    const progressTrack = document.querySelector('[role="progressbar"]');
+    const progressBar = document.getElementById('page-progress');
+    const backToTop = document.getElementById('back-to-top');
+    let scrollUpdateScheduled = false;
+    function updateScrollFeedback() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? Math.min(100, Math.round((window.scrollY / scrollableHeight) * 100)) : 0;
+      progressBar.style.transform = `scaleX(${progress / 100})`;
+      progressTrack.setAttribute('aria-valuenow', String(progress));
+      const showBackToTop = window.scrollY > 500;
+      backToTop.classList.toggle('is-visible', showBackToTop);
+      backToTop.setAttribute('aria-hidden', String(!showBackToTop));
+      backToTop.tabIndex = showBackToTop ? 0 : -1;
+      scrollUpdateScheduled = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollUpdateScheduled) {
+        scrollUpdateScheduled = true;
+        window.requestAnimationFrame(updateScrollFeedback);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollFeedback);
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' }));
+    updateScrollFeedback();
 
     // Copy Email using execCommand fallback for cross-iframe compatibility
     function copyEmail() {
