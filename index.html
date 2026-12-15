@@ -80,6 +80,120 @@
     .api-detail {
       min-height: 3.5rem;
     }
+    .credential-filter[aria-pressed="true"] {
+      background: linear-gradient(120deg, #14b8a6, #38bdf8);
+      border-color: transparent;
+      color: #082f49;
+      box-shadow: 0 6px 20px rgba(20, 184, 166, 0.2);
+    }
+    .credential-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 14rem;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12), transparent 12rem),
+        rgba(255, 255, 255, 0.84);
+      text-align: left;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .credential-card:hover,
+    .credential-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.52);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+    }
+    .dark .credential-card {
+      border-color: rgba(148, 163, 184, 0.16);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.13), transparent 12rem),
+        #111c32;
+    }
+    .dark .credential-card:hover,
+    .dark .credential-card:focus-visible {
+      border-color: rgba(45, 212, 191, 0.6);
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.35);
+    }
+    .credential-card[data-category="claude"] {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(217, 119, 87, 0.18), transparent 12rem),
+        rgba(255, 255, 255, 0.84);
+    }
+    .dark .credential-card[data-category="claude"] {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(217, 119, 87, 0.2), transparent 12rem),
+        #111c32;
+    }
+    .credential-card[data-category="recognition"] {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.17), transparent 12rem),
+        rgba(255, 255, 255, 0.84);
+    }
+    .dark .credential-card[data-category="recognition"] {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.17), transparent 12rem),
+        #111c32;
+    }
+    .credential-dialog {
+      width: min(94vw, 72rem);
+      max-width: none;
+      max-height: min(92dvh, 60rem);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 1.5rem;
+      background: #f8fafc;
+      color: #0f172a;
+      box-shadow: 0 32px 100px rgba(2, 6, 23, 0.45);
+    }
+    .credential-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .dark .credential-dialog {
+      border-color: rgba(148, 163, 184, 0.2);
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .credential-viewer {
+      display: grid;
+      min-height: 18rem;
+      max-height: calc(92dvh - 9rem);
+      place-items: center;
+      overflow: auto;
+      background-color: #e2e8f0;
+      background-image: radial-gradient(rgba(100, 116, 139, 0.17) 0.7px, transparent 0.7px);
+      background-size: 14px 14px;
+    }
+    .dark .credential-viewer {
+      background-color: #020617;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.13) 0.7px, transparent 0.7px);
+    }
+    .credential-viewer img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: calc(92dvh - 9rem);
+      object-fit: contain;
+      background: white;
+    }
+    .credential-viewer img.hidden,
+    .credential-viewer iframe.hidden,
+    .credential-placeholder.hidden {
+      display: none;
+    }
+    .credential-viewer iframe {
+      display: block;
+      width: 100%;
+      height: min(72dvh, 52rem);
+      border: 0;
+      background: white;
+    }
+    .credential-placeholder {
+      max-width: 28rem;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
     .journey-track {
       position: relative;
       display: grid;
@@ -639,83 +753,156 @@
 
     <!-- Certifications Section -->
     <section id="certifications" class="py-14 sm:py-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">Verified Credentials</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Certifications & Accreditations</h2>
+          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-300">
+            <i class="fa-solid fa-award" aria-hidden="true"></i>
+            Credentials · Craft · Recognition
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">Certifications & Recognition</h2>
+          <p class="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            A growing record of the skills I bring to enterprise integration. Select any credential to view its certificate.
+          </p>
         </div>
-        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-          Validated architectural expertise across MuleSoft Anypoint Platform, Salesforce Data 360, and Claude AI Foundations.
-        </p>
+        <span class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          6 certifications · 1 recognition
+        </span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Cert 1 -->
-        <div class="cert-card card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 border border-sky-200/70 dark:border-sky-800/70 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-diagram-project text-lg"></i>
-          </div>
-          <div>
-            <span class="inline-block text-[11px] font-mono font-semibold text-sky-600 dark:text-sky-400 uppercase">MuleSoft Architect</span>
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mt-0.5">MuleSoft Certified Platform Integration Architect</h3>
-          </div>
+      <div class="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Credential highlights">
+        <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 text-center dark:border-white/10 dark:bg-slate-900/70 sm:p-5">
+          <span class="block text-3xl font-extrabold tracking-tight text-sky-600 dark:text-sky-300">6</span>
+          <span class="mt-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Certifications</span>
         </div>
-
-        <!-- Cert 2 -->
-        <div class="cert-card card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 border border-sky-200/70 dark:border-sky-800/70 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-code-branch text-lg"></i>
-          </div>
-          <div>
-            <span class="inline-block text-[11px] font-mono font-semibold text-sky-600 dark:text-sky-400 uppercase">MuleSoft Integration</span>
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mt-0.5">MuleSoft Certified Developer - Level 2</h3>
-          </div>
+        <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 text-center dark:border-white/10 dark:bg-slate-900/70 sm:p-5">
+          <span class="block text-3xl font-extrabold tracking-tight text-sky-600 dark:text-sky-300">3</span>
+          <span class="mt-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Certification providers</span>
         </div>
-
-        <!-- Cert 3 -->
-        <div class="cert-card card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 border border-sky-200/70 dark:border-sky-800/70 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-certificate text-lg"></i>
-          </div>
-          <div>
-            <span class="inline-block text-[11px] font-mono font-semibold text-sky-600 dark:text-sky-400 uppercase">MuleSoft Integration</span>
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mt-0.5">MuleSoft Certified Developer - Level 1</h3>
-          </div>
+        <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 text-center dark:border-white/10 dark:bg-slate-900/70 sm:p-5">
+          <span class="block text-3xl font-extrabold tracking-tight text-sky-600 dark:text-sky-300">2</span>
+          <span class="mt-1 block text-xs font-medium text-slate-600 dark:text-slate-400">AI credentials</span>
         </div>
-
-        <!-- Cert 4 -->
-        <div class="cert-card card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/70 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-cloud text-lg"></i>
-          </div>
-          <div>
-            <span class="inline-block text-[11px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Salesforce Data Cloud</span>
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mt-0.5">Salesforce Certified Data 360 Consultant</h3>
-          </div>
-        </div>
-
-        <!-- Cert 5 -->
-        <div class="cert-card card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/70 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-robot text-lg"></i>
-          </div>
-          <div>
-            <span class="inline-block text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 uppercase">Anthropic / AI</span>
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mt-0.5">Claude Certified Developer - Foundations</h3>
-          </div>
-        </div>
-
-        <!-- Cert 6 -->
-        <div class="cert-card card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800/70 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-brain text-lg"></i>
-          </div>
-          <div>
-            <span class="inline-block text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 uppercase">Anthropic / AI Architecture</span>
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mt-0.5">Claude Certified Architect - Foundations</h3>
-          </div>
+        <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 text-center dark:border-white/10 dark:bg-slate-900/70 sm:p-5">
+          <span class="block text-3xl font-extrabold tracking-tight text-sky-600 dark:text-sky-300">9+</span>
+          <span class="mt-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Years in production</span>
         </div>
       </div>
+
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex w-fit max-w-full flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/80 p-1.5 dark:border-white/10 dark:bg-slate-900/70" role="group" aria-label="Filter credentials">
+          <button type="button" class="credential-filter rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors dark:text-slate-300" data-credential-filter="all" aria-pressed="true">All <span data-filter-count></span></button>
+          <button type="button" class="credential-filter rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors dark:text-slate-300" data-credential-filter="mulesoft" data-filter-label="MuleSoft" aria-pressed="false"><span class="mr-1.5 text-sky-500">●</span>MuleSoft</button>
+          <button type="button" class="credential-filter rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors dark:text-slate-300" data-credential-filter="salesforce" data-filter-label="Salesforce" aria-pressed="false"><span class="mr-1.5 text-blue-500">●</span>Salesforce</button>
+          <button type="button" class="credential-filter rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors dark:text-slate-300" data-credential-filter="claude" data-filter-label="Claude" aria-pressed="false"><span class="mr-1.5 text-orange-500">●</span>Claude</button>
+          <button type="button" class="credential-filter rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors dark:text-slate-300" data-credential-filter="recognition" data-filter-label="Recognition" aria-pressed="false"><span class="mr-1.5 text-amber-500">●</span>Recognition</button>
+        </div>
+        <p id="credential-results" class="text-xs text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Showing 7 credentials and recognitions</p>
+      </div>
+
+      <div id="credential-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="mulesoft" data-title="MuleSoft Certified Platform Integration Architect" data-issuer="MuleSoft" data-period="Platform Integration Architect" data-src="assets/certificates/mulesoft-platform-integration-architect.jpg" data-kind="image">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-300/20 dark:bg-sky-300/10 dark:text-sky-300"><i class="fa-solid fa-diagram-project text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300"><i class="fa-solid fa-check mr-1" aria-hidden="true"></i>Certificate on file</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-sky-600 dark:text-sky-300">MuleSoft · Architecture</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">MuleSoft Certified Platform Integration Architect</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>View certificate</span><i class="fa-solid fa-arrow-up-right-from-square text-sky-500" aria-hidden="true"></i></span>
+        </button>
+
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="mulesoft" data-title="MuleSoft Certified Developer — Level 2" data-issuer="MuleSoft" data-period="Developer · Level 2" data-src="assets/certificates/mulesoft-certified-developer-level-2.jpg" data-kind="image">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-300/20 dark:bg-sky-300/10 dark:text-sky-300"><i class="fa-solid fa-code-branch text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300"><i class="fa-solid fa-check mr-1" aria-hidden="true"></i>Certificate on file</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-sky-600 dark:text-sky-300">MuleSoft · Development</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">MuleSoft Certified Developer — Level 2</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>View certificate</span><i class="fa-solid fa-arrow-up-right-from-square text-sky-500" aria-hidden="true"></i></span>
+        </button>
+
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="mulesoft" data-title="MuleSoft Certified Developer — Level 1" data-issuer="MuleSoft" data-period="Developer · Level 1" data-kind="missing">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-300/20 dark:bg-sky-300/10 dark:text-sky-300"><i class="fa-solid fa-certificate text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Preview not added</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-sky-600 dark:text-sky-300">MuleSoft · Development</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">MuleSoft Certified Developer — Level 1</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>Credential details</span><i class="fa-solid fa-arrow-up-right-from-square text-sky-500" aria-hidden="true"></i></span>
+        </button>
+
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="salesforce" data-title="Salesforce Certified Data 360 Consultant" data-issuer="Salesforce" data-period="Data 360 Consultant" data-kind="missing">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-300/20 dark:bg-blue-300/10 dark:text-blue-300"><i class="fa-solid fa-cloud text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Preview not added</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-300">Salesforce · Data 360</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">Salesforce Certified Data 360 Consultant</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>Credential details</span><i class="fa-solid fa-arrow-up-right-from-square text-blue-500" aria-hidden="true"></i></span>
+        </button>
+
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="claude" data-title="Claude Certified Developer — Foundations" data-issuer="Anthropic" data-period="Issued Dec 12, 2026 · Expires Dec 12, 2027" data-src="assets/certificates/claude-certified-developer-foundations.pdf" data-kind="pdf" data-verify="https://www.credly.com/badges/ea595c75-755d-4f95-9b4f-68a7b2d97580">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-orange-200 bg-orange-50 text-orange-600 dark:border-orange-300/20 dark:bg-orange-300/10 dark:text-orange-300"><i class="fa-solid fa-robot text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300"><i class="fa-solid fa-check mr-1" aria-hidden="true"></i>Certificate on file</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-orange-600 dark:text-orange-300">Claude · AI development</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">Claude Certified Developer — Foundations</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>View certificate</span><i class="fa-solid fa-arrow-up-right-from-square text-orange-500" aria-hidden="true"></i></span>
+        </button>
+
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="claude" data-title="Claude Certified Architect — Foundations" data-issuer="Anthropic" data-period="Issued Dec 13, 2026 · Expires Dec 13, 2027" data-src="assets/certificates/claude-certified-architect-foundations.pdf" data-kind="pdf" data-verify="https://www.credly.com/badges/50e015dc-92b8-465b-a289-d11b2cd4de9a">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-orange-200 bg-orange-50 text-orange-600 dark:border-orange-300/20 dark:bg-orange-300/10 dark:text-orange-300"><i class="fa-solid fa-brain text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300"><i class="fa-solid fa-check mr-1" aria-hidden="true"></i>Certificate on file</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-orange-600 dark:text-orange-300">Claude · AI architecture</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">Claude Certified Architect — Foundations</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>View certificate</span><i class="fa-solid fa-arrow-up-right-from-square text-orange-500" aria-hidden="true"></i></span>
+        </button>
+
+        <button type="button" class="credential-card card-hover rounded-2xl p-5 sm:p-6" data-credential-card data-category="recognition" data-title="Certificate of Appreciation — Paradigm Plan B" data-issuer="Primus Global Technologies" data-period="Recognition for contribution to Paradigm Plan B integrations" data-src="assets/certificates/primus-paradigm-appreciation.jpg" data-kind="image">
+          <span class="flex items-start justify-between gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-amber-200 bg-amber-50 text-amber-600 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-300"><i class="fa-solid fa-trophy text-lg" aria-hidden="true"></i></span>
+            <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300"><i class="fa-solid fa-star mr-1" aria-hidden="true"></i>Recognition</span>
+          </span>
+          <span class="mt-5 block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Primus Global Technologies</span>
+          <span class="mt-1.5 block text-base font-bold leading-snug text-slate-900 dark:text-white">Certificate of Appreciation</span>
+          <span class="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400">Recognized for contribution to MuleSoft integrations on the Paradigm Plan B project.</span>
+          <span class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400"><span>View award</span><i class="fa-solid fa-arrow-up-right-from-square text-amber-500" aria-hidden="true"></i></span>
+        </button>
+      </div>
+
+      <dialog id="credential-dialog" class="credential-dialog" aria-labelledby="credential-dialog-title">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 dark:border-white/10 dark:bg-slate-900 sm:px-6">
+          <div class="min-w-0">
+            <p id="credential-dialog-issuer" class="text-[10px] font-mono font-bold uppercase tracking-[0.15em] text-brand-600 dark:text-brand-300"></p>
+            <h3 id="credential-dialog-title" class="mt-1 text-base font-bold text-slate-900 dark:text-white sm:text-lg"></h3>
+            <p id="credential-dialog-period" class="mt-1 text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <button type="button" id="credential-dialog-close" class="focus-ring grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700" aria-label="Close certificate viewer">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="credential-viewer">
+          <img id="credential-image" class="hidden" alt="" />
+          <iframe id="credential-pdf" class="hidden" title="Certificate document" loading="eager"></iframe>
+          <div id="credential-placeholder" class="credential-placeholder hidden">
+            <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-300"><i class="fa-solid fa-file-circle-question text-xl" aria-hidden="true"></i></span>
+            <p class="mt-4 font-semibold text-slate-800 dark:text-white">Certificate preview not added yet</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">This credential is listed in your portfolio, but its certificate file was not included. Add the document to enable its preview here.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900 sm:px-6">
+          <a id="credential-download" class="hidden focus-ring inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-500" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>Download certificate
+          </a>
+          <a id="credential-verify" class="hidden focus-ring inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" target="_blank" rel="noopener noreferrer">
+            Verify on Credly <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <span id="credential-dialog-hint" class="ml-auto text-[11px] text-slate-500 dark:text-slate-400">Press Escape or use the close button to return.</span>
+        </div>
+      </dialog>
     </section>
 
     <!-- Core Technical Skills Section -->
@@ -1268,7 +1455,7 @@
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
-      document.querySelectorAll('main > section:not(#architecture), .cert-card, .exp-item, .project-card, #contact').forEach(element => {
+      document.querySelectorAll('main > section:not(#architecture):not(#certifications), .exp-item, .project-card, #contact').forEach(element => {
         element.setAttribute('data-reveal', '');
         revealObserver.observe(element);
       });
@@ -1355,6 +1542,97 @@
           }
         });
       });
+    });
+
+    // Filter the credential gallery by issuer/category.
+    const credentialCards = [...document.querySelectorAll('[data-credential-card]')];
+    const credentialFilters = document.querySelectorAll('[data-credential-filter]');
+    const credentialResults = document.getElementById('credential-results');
+    const allCredentialCount = document.querySelector('[data-filter-count]');
+    allCredentialCount.textContent = `(${credentialCards.length})`;
+
+    credentialFilters.forEach(button => {
+      button.addEventListener('click', () => {
+        const category = button.dataset.credentialFilter;
+        credentialFilters.forEach(filter => {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        });
+
+        let visibleCount = 0;
+        credentialCards.forEach(card => {
+          const isVisible = category === 'all' || card.dataset.category === category;
+          card.classList.toggle('hidden', !isVisible);
+          if (isVisible) visibleCount += 1;
+        });
+
+        const label = category === 'all' ? 'credentials and recognitions' : `${button.dataset.filterLabel} items`;
+        credentialResults.textContent = `Showing ${visibleCount} ${label}`;
+      });
+    });
+
+    // Show each supplied credential only after its card is selected.
+    const credentialDialog = document.getElementById('credential-dialog');
+    const credentialDialogTitle = document.getElementById('credential-dialog-title');
+    const credentialDialogIssuer = document.getElementById('credential-dialog-issuer');
+    const credentialDialogPeriod = document.getElementById('credential-dialog-period');
+    const credentialImage = document.getElementById('credential-image');
+    const credentialPdf = document.getElementById('credential-pdf');
+    const credentialPlaceholder = document.getElementById('credential-placeholder');
+    const credentialDownload = document.getElementById('credential-download');
+    const credentialVerify = document.getElementById('credential-verify');
+
+    credentialCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const { title, issuer, period, src, kind, verify } = card.dataset;
+        credentialDialogTitle.textContent = title;
+        credentialDialogIssuer.textContent = issuer;
+        credentialDialogPeriod.textContent = period;
+        credentialImage.classList.add('hidden');
+        credentialPdf.classList.add('hidden');
+        credentialPlaceholder.classList.add('hidden');
+        credentialImage.removeAttribute('src');
+        credentialPdf.removeAttribute('src');
+        credentialVerify.classList.add('hidden');
+        credentialVerify.removeAttribute('href');
+        credentialDownload.classList.add('hidden');
+        credentialDownload.removeAttribute('href');
+        credentialDownload.removeAttribute('download');
+
+        if (src && kind === 'image') {
+          credentialImage.alt = `${title} issued by ${issuer}`;
+          credentialImage.src = src;
+          credentialImage.classList.remove('hidden');
+        } else if (src && kind === 'pdf') {
+          credentialPdf.src = `${src}#toolbar=0&navpanes=0&view=FitH`;
+          credentialPdf.title = `${title} certificate`;
+          credentialPdf.classList.remove('hidden');
+        } else {
+          credentialPlaceholder.classList.remove('hidden');
+        }
+
+        if (src) {
+          credentialDownload.href = src;
+          credentialDownload.download = src.split('/').pop();
+          credentialDownload.classList.remove('hidden');
+        }
+        if (verify) {
+          credentialVerify.href = verify;
+          credentialVerify.classList.remove('hidden');
+        }
+
+        credentialDialog.showModal();
+      });
+    });
+
+    document.getElementById('credential-dialog-close').addEventListener('click', () => {
+      credentialDialog.close();
+    });
+    credentialDialog.addEventListener('click', event => {
+      if (event.target === credentialDialog) credentialDialog.close();
+    });
+    credentialDialog.addEventListener('close', () => {
+      credentialImage.removeAttribute('src');
+      credentialPdf.removeAttribute('src');
     });
   </script>
 </body>
